@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sammy&bev · international brunchery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#97ccee; --blue-deep:#5aa6d8; --blue-ink:#1f4a66;
+    --red:#bc1111; --red-deep:#8a0d0d;
+    --yellow:#f2d65c; --yellow-deep:#e3bd33;
+    --cream:#FFFDF4; --ink:#23404f;
+    --bub:'Fredoka', sans-serif; --body:'DM Sans', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body); color:var(--ink); line-height:1.5;
+    background-color:var(--blue);
+    background-image:
+      radial-gradient(circle at 12% 20%, rgba(255,255,255,.45) 0 12px, transparent 13px),
+      radial-gradient(circle at 78% 12%, rgba(255,255,255,.35) 0 18px, transparent 19px),
+      radial-gradient(circle at 60% 48%, rgba(242,214,92,.35) 0 22px, transparent 23px),
+      radial-gradient(circle at 30% 75%, rgba(255,255,255,.4) 0 14px, transparent 15px),
+      radial-gradient(circle at 90% 80%, rgba(188,17,17,.12) 0 26px, transparent 27px);
+    background-size:340px 340px,420px 420px,500px 500px,380px 380px,460px 460px;
+  }
+  a{color:var(--red);font-weight:600}
+
+  /* comic floating clouds */
+  .clouds{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .cloud{position:absolute;will-change:transform;animation:drift linear infinite}
+  .cloud svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 0 rgba(90,166,216,.18))}
+  .cloud .bod{fill:rgba(255,255,255,.62)}
+  .cloud .hi{fill:rgba(255,255,255,.5)}
+  @keyframes drift{from{transform:translateX(-42vw)}to{transform:translateX(138vw)}}
+
+  .topbar{position:relative;z-index:3;background:var(--red);color:#fff;font-family:var(--bub);font-weight:600;
+    display:flex;gap:4px;align-items:center;padding:7px 16px;flex-wrap:wrap;font-size:14px;
+    border-bottom:3px solid var(--yellow)}
+  .topbar .brand{color:var(--yellow);font-size:18px;margin-right:14px}
+  .topbar a{color:#fff;text-decoration:none;padding:3px 9px;border-radius:8px}
+  .topbar a:hover{background:var(--red-deep);color:var(--yellow)}
+  .topbar .sp{flex:1}
+
+  .welcome{position:relative;z-index:3;background:var(--yellow);color:var(--red-deep);overflow:hidden;white-space:nowrap;
+    border-bottom:3px solid var(--red);padding:6px 0;font-family:var(--bub);font-weight:600}
+  .welcome div{display:inline-block;animation:scroll 24s linear infinite}
+  .welcome .ph{padding:0 20px;font-size:15px}
+  .welcome .d{padding:0;font-size:15px;color:var(--red)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  .wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:18px 14px 90px}
+
+  .logo-slot{position:relative;margin:10px auto 16px;display:flex;align-items:center;justify-content:center;min-height:120px}
+  .logo-slot img{max-width:100%;max-height:170px;display:block;filter:drop-shadow(3px 4px 0 rgba(138,13,13,.35))}
+  .logo-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    width:100%;max-width:560px;min-height:118px;border:3px dashed var(--red);border-radius:22px;
+    background:rgba(255,255,255,.55);color:var(--red);font-family:var(--bub);font-weight:600;text-align:center;padding:16px}
+  .logo-fallback .big{font-size:20px}
+  .logo-fallback small{font-weight:500;color:var(--blue-ink);font-family:var(--body)}
+
+  .moodbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;
+    font-family:var(--bub);font-weight:600;color:var(--red-deep);margin-bottom:16px}
+  .online{background:#3ec46b;color:#fff;border-radius:99px;padding:3px 12px;font-size:13px;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.5)}
+  .blink{animation:blink 1.4s steps(2,start) infinite}
+  @keyframes blink{to{visibility:hidden}}
+
+  .grid{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+  .panel{background:var(--cream);border:3px solid var(--red);border-radius:20px;overflow:hidden;
+    box-shadow:5px 5px 0 rgba(138,13,13,.25);margin-bottom:18px}
+  .panel-h{background:var(--red);color:#fff;font-family:var(--bub);font-weight:600;font-size:16px;
+    padding:8px 15px;display:flex;align-items:center;gap:8px}
+  .panel-h.blue{background:var(--blue-deep)}
+  .panel-h.yellow{background:var(--yellow);color:var(--red-deep)}
+  .panel-b{padding:14px 16px}
+
+  .panel.glowpanel{overflow:visible}
+  .pfp{width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;position:relative;border:3px solid var(--red);
+    display:flex;align-items:center;justify-content:center;background:#eaf5fc;animation:sunglow 4.5s ease-in-out infinite}
+  .pfp img{width:100%;height:100%;object-fit:cover;display:block}
+  .pfp-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;
+    color:var(--red);font-family:var(--bub);font-weight:600;font-size:14px;line-height:1.35}
+  .pfp-fallback small{font-weight:500;color:var(--blue-ink);font-family:var(--body);font-size:11px}
+  @keyframes sunglow{0%,100%{box-shadow:0 0 22px 3px rgba(242,214,92,.5)}50%{box-shadow:0 0 40px 11px rgba(242,214,92,.85)}}
+  .pfp .rays2{position:absolute;inset:-30%;animation:spin 60s linear infinite}
+  .pfp .rays2 path{fill:rgba(255,255,255,.5)}
+  .pfp .pf-name{position:relative;font-family:var(--bub);font-weight:700;color:var(--red);font-size:26px;text-align:center;line-height:.95;z-index:2}
+  .pfp .pf-name em{font-style:normal;color:#fff}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .pf-sub{text-align:center;font-family:var(--bub);color:var(--blue-ink);font-weight:500;margin-top:8px;font-size:13px}
+
+  .bub{display:block;width:100%;text-align:center;font-family:var(--bub);font-weight:600;font-size:14px;
+    text-decoration:none;color:var(--red-deep);background:linear-gradient(#fff7da,var(--yellow));
+    border:2.5px solid var(--red);border-radius:99px;padding:9px 12px;margin:7px 0;cursor:pointer;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 3px 0 var(--red-deep);transition:.12s}
+  .bub:hover{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 1px 0 var(--red-deep)}
+  .bub.red{background:linear-gradient(#d23,var(--red));color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 3px 0 var(--red-deep)}
+
+  table.deets{width:100%;border-collapse:collapse;font-size:13px}
+  table.deets td{padding:5px 4px;border-bottom:1px dashed #d8cdab;vertical-align:top}
+  table.deets td.k{color:var(--red);font-weight:600;white-space:nowrap;width:38%}
+
+  .netbar{background:#fff;border:3px solid var(--blue-deep);border-radius:14px;padding:8px 14px;
+    font-size:13px;margin-bottom:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .netbar b{color:var(--blue-deep)}
+  .counter{font-family:var(--bub);font-weight:600;color:var(--red)}
+  .counter span{background:var(--ink);color:var(--yellow);padding:1px 5px;border-radius:4px;margin-left:4px;letter-spacing:2px}
+
+  .blurb p{margin-bottom:10px;font-size:14.5px}
+  .blurb b{color:var(--red)}
+  .meet li{font-size:14px;margin:0 0 6px 18px}
+
+  .sun-eyebrow{text-align:center;font-family:var(--bub);font-weight:600;color:var(--blue-deep);font-size:13px}
+  #menu .panel-b{position:relative;overflow:hidden}
+  #menu .sun-eyebrow,#menu .dial-wrap,#menu .dial-nav,#menu .hint{position:relative;z-index:1}
+  .mc{position:absolute;z-index:0;pointer-events:none;animation:driftpanel linear infinite}
+  .mc svg{display:block;width:100%;height:auto}
+  .mc .bod{fill:rgba(255,255,255,.85)}
+  @keyframes driftpanel{from{left:-28%}to{left:122%}}
+  .dial-wrap{position:relative;width:min(86vw,460px);height:min(86vw,460px);margin:8px auto 0}
+  .dial-ring{position:absolute;inset:0;transition:transform .7s cubic-bezier(.3,.8,.25,1)}
+  .coin{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;transition:transform .7s cubic-bezier(.3,.8,.25,1)}
+  .coin .face{width:100%;height:100%;position:relative;transition:transform .7s cubic-bezier(.3,.8,.25,1)}
+  .coin .inner{width:100%;height:100%;border-radius:50%;border:3px solid var(--red);cursor:pointer;position:relative;overflow:hidden;
+    background:#fff;box-shadow:0 5px 0 var(--red-deep);transition:transform .2s}
+  .coin .inner:hover{transform:scale(1.07)}
+  .coin.active .inner{border-color:var(--yellow);box-shadow:0 6px 0 var(--yellow-deep),0 0 0 4px var(--red);transform:scale(1.12)}
+  .coin .pic{position:absolute;inset:0;background-size:cover;background-position:center;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:var(--bub);font-weight:600;font-size:11px;color:var(--red-deep);padding:8px;
+    background-color:#FCEFC0;background-image:radial-gradient(circle at 50% 38%,#fff6d6,#f3d98c)}
+  .coin .pic .lbl{display:block;width:100%;text-align:center;line-height:1.15}
+  .coin .price{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:var(--red);color:var(--yellow);font-family:var(--bub);font-weight:700;font-size:26px;opacity:0;transition:.2s}
+  .coin .inner:hover .price{opacity:1}
+  .dial-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46%;height:46%;border-radius:50%;
+    background:#fff;border:3px dashed var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:16px;z-index:2;box-shadow:inset 0 0 0 5px var(--blue);text-align:center}
+  .dc-kind{font-family:var(--bub);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-deep)}
+  .dc-name{font-family:var(--bub);font-weight:700;font-size:clamp(16px,4.4vw,22px);color:var(--red);line-height:1;margin:4px 0}
+  .dc-desc{font-size:11px;color:#6a5a3a;line-height:1.45;max-width:88%}
+  .dc-price{margin-top:7px;font-family:var(--bub);font-weight:700;font-size:18px;color:var(--red-deep);background:var(--yellow);padding:2px 14px;border-radius:99px;border:2px solid var(--red)}
+  .dial-nav{display:flex;gap:14px;justify-content:center;margin-top:18px}
+  .arrow{width:46px;height:46px;border-radius:50%;border:2.5px solid var(--red);background:var(--yellow);color:var(--red-deep);
+    font-size:20px;cursor:pointer;box-shadow:0 3px 0 var(--red-deep);transition:.12s}
+  .arrow:hover{transform:translateY(2px);box-shadow:0 1px 0 var(--red-deep)}
+  .hint{text-align:center;font-size:12px;color:var(--blue-ink);margin-top:12px;font-style:italic}
+
+  .crew{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:520px){.crew{grid-template-columns:repeat(2,1fr)}}
+  .crew a{text-decoration:none;text-align:center}
+  .crew .av{aspect-ratio:1;border-radius:14px;border:2.5px solid var(--blue-deep);display:flex;align-items:center;
+    justify-content:center;font-family:var(--bub);font-weight:700;font-size:24px;color:#fff;margin-bottom:4px}
+  .crew .nm{font-size:11px;color:var(--blue-ink);font-weight:600;line-height:1.2}
+
+  .wall-row{display:flex;gap:10px;margin-bottom:12px}
+  .wall-av{width:42px;height:42px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    font-family:var(--bub);font-weight:700;color:#fff;font-size:18px}
+  .wall-msg{background:#fff;border:2px solid var(--blue);border-radius:12px;padding:8px 12px;font-size:13px;flex:1}
+  .wall-msg b{color:var(--red)}
+  .wall-input{display:flex;gap:8px;margin-top:10px}
+  .wall-input input{flex:1;border:2.5px solid var(--blue-deep);border-radius:99px;padding:9px 14px;font-family:var(--body);font-size:13px}
+  .wall-input input:focus{outline:none;border-color:var(--red)}
+
+  .player{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--ink);color:var(--cream);
+    display:flex;align-items:center;gap:12px;padding:9px 16px;border-top:3px solid var(--yellow);font-size:13px}
+  .player .pp{width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--ink);border:none;cursor:pointer;font-size:13px;flex-shrink:0}
+  .player .bars{display:flex;gap:2px;align-items:flex-end;height:18px}
+  .player .bars i{width:3px;background:var(--yellow);animation:eq .9s ease-in-out infinite}
+  .player .bars i:nth-child(2){animation-delay:.2s}.player .bars i:nth-child(3){animation-delay:.4s}.player .bars i:nth-child(4){animation-delay:.1s}
+  @keyframes eq{0%,100%{height:5px}50%{height:18px}}
+  .player b{color:var(--yellow);font-family:var(--bub)}
+  .player .sp{flex:1}
+
+  .foot{text-align:center;color:var(--blue-ink);font-size:12px;margin-top:10px}
+  .sparkle{color:var(--yellow);text-shadow:0 0 2px var(--red)}
+</style>
+</head>
+<body>
+
+  <!-- comic floating clouds -->
+  <div class="clouds" aria-hidden="true">
+    <div class="cloud" style="top:8%;width:220px;opacity:.85;animation-duration:62s;animation-delay:-8s">
+      <svg viewBox="0 0 220 110"><g><ellipse class="bod" cx="70" cy="74" rx="56" ry="30"/><circle class="bod" cx="78" cy="50" r="34"/><circle class="bod" cx="120" cy="42" r="40"/><circle class="bod" cx="160" cy="56" r="32"/><ellipse class="bod" cx="140" cy="78" rx="58" ry="28"/><ellipse class="hi" cx="105" cy="38" rx="42" ry="18"/></g></svg>
+    </div>
+    <div class="cloud" style="top:30%;width:150px;opacity:.7;animation-duration:48s;animation-delay:-26s">
+      <svg viewBox="0 0 220 110"><g><ellipse class="bod" cx="70" cy="74" rx="56" ry="30"/><circle class="bod" cx="78" cy="50" r="34"/><circle class="bod" cx="120" cy="42" r="40"/><circle class="bod" cx="160" cy="56" r="32"/><ellipse class="bod" cx="140" cy="78" rx="58" ry="28"/><ellipse class="hi" cx="105" cy="38" rx="42" ry="18"/></g></svg>
+    </div>
+    <div class="cloud" style="top:52%;width:280px;opacity:.6;animation-duration:80s;animation-delay:-50s">
+      <svg viewBox="0 0 220 110"><g><ellipse class="bod" cx="70" cy="74" rx="56" ry="30"/><circle class="bod" cx="78" cy="50" r="34"/><circle class="bod" cx="120" cy="42" r="40"/><circle class="bod" cx="160" cy="56" r="32"/><ellipse class="bod" cx="140" cy="78" rx="58" ry="28"/><ellipse class="hi" cx="105" cy="38" rx="42" ry="18"/></g></svg>
+    </div>
+    <div class="cloud" style="top:70%;width:180px;opacity:.78;animation-duration:55s;animation-delay:-14s">
+      <svg viewBox="0 0 220 110"><g><ellipse class="bod" cx="70" cy="74" rx="56" ry="30"/><circle class="bod" cx="78" cy="50" r="34"/><circle class="bod" cx="120" cy="42" r="40"/><circle class="bod" cx="160" cy="56" r="32"/><ellipse class="bod" cx="140" cy="78" rx="58" ry="28"/><ellipse class="hi" cx="105" cy="38" rx="42" ry="18"/></g></svg>
+    </div>
+    <div class="cloud" style="top:86%;width:130px;opacity:.65;animation-duration:44s;animation-delay:-33s">
+      <svg viewBox="0 0 220 110"><g><ellipse class="bod" cx="70" cy="74" rx="56" ry="30"/><circle class="bod" cx="78" cy="50" r="34"/><circle class="bod" cx="120" cy="42" r="40"/><circle class="bod" cx="160" cy="56" r="32"/><ellipse class="bod" cx="140" cy="78" rx="58" ry="28"/><ellipse class="hi" cx="105" cy="38" rx="42" ry="18"/></g></svg>
+    </div>
+    <div class="cloud" style="top:18%;width:170px;opacity:.72;animation-duration:68s;animation-delay:-58s">
+      <svg viewBox="0 0 220 110"><g><ellipse class="bod" cx="70" cy="74" rx="56" ry="30"/><circle class="bod" cx="78" cy="50" r="34"/><circle class="bod" cx="120" cy="42" r="40"/><circle class="bod" cx="160" cy="56" r="32"/><ellipse class="bod" cx="140" cy="78" rx="58" ry="28"/><ellipse class="hi" cx="105" cy="38" rx="42" ry="18"/></g></svg>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <span class="brand">sammy&bev</span>
+    <a href="#">home</a><a href="#menu">menu</a><a href="#about">about</a><a href="#find">find us</a><a href="#wall">the wall</a>
+    <span class="sp"></span>
+    <a href="#">log in</a><a href="#find">order &#9658;</a>
+  </div>
+
+  <div class="welcome" aria-hidden="true">
+    <div><span class="ph">welcome to sammy&bev's page</span><span class="d">&#9728;</span><span class="ph">now serving sunshine</span><span class="d">&#9728;</span><span class="ph">you're in our extended network</span><span class="d">&#9728;</span><span class="ph">caribbean remix</span><span class="d">&#9728;</span><span class="ph">welcome to sammy&bev's page</span><span class="d">&#9728;</span><span class="ph">now serving sunshine</span><span class="d">&#9728;</span><span class="ph">you're in our extended network</span><span class="d">&#9728;</span><span class="ph">caribbean remix</span><span class="d">&#9728;</span></div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- FONT PNG SLOT — replace src with your Fraiche wordmark PNG, e.g. src="sammybev-wordmark.png" -->
+    <div class="logo-slot">
+      <img src="your-wordmark.png" alt="sammy&bev"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="logo-fallback" style="display:none">
+        <span class="big">&#9650; drop your sammy&bev wordmark PNG here &#9650;</span>
+        <small>replace <code>src="your-wordmark.png"</code> with your Fraiche logo image</small>
+      </div>
+    </div>
+
+    <div class="moodbar">
+      <span>mood: &#9728;&#65039; sunny side up</span>
+      <span class="online">&#9679; online now<span class="blink">!</span></span>
+      <span>orlando, fl</span>
+    </div>
+
+    <div class="grid">
+      <div class="col-left">
+        <div class="panel glowpanel">
+          <div class="panel-b">
+            <div class="pfp">
+              <!-- PROFILE PHOTO: replace src with a photo of your icons/mascots, e.g. src="sammybev-icons.png" -->
+              <img src="your-icons.png" alt="sammy&bev"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+              <div class="pfp-fallback" style="display:none">&#9650; add a photo<br>of your icons here<br><small>replace src="your-icons.png"</small></div>
+            </div>
+            <div class="pf-sub">&#9728; international brunchery &#9728;<br>breakfast with a passport</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h">contacting sammy&bev</div>
+          <div class="panel-b">
+            <a href="#find" class="bub red">&#9658; order ahead</a>
+            <a href="#find" class="bub">&#9788; find the truck</a>
+            <a href="#wall" class="bub">&#9993; leave a message</a>
+            <a href="#" class="bub">&#10010; add to top friends</a>
+            <a href="#" class="bub">&#9733; follow @sammybev</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h blue">the deets</div>
+          <div class="panel-b">
+            <table class="deets">
+              <tr><td class="k">type</td><td>international brunchery</td></tr>
+              <tr><td class="k">hometown</td><td>orlando, fl</td></tr>
+              <tr><td class="k">serving</td><td>fri &ndash; sun, 8am til sold out</td></tr>
+              <tr><td class="k">member since</td><td>2026</td></tr>
+              <tr><td class="k">vibe</td><td>bubbly, bold, caribbean</td></tr>
+              <tr><td class="k">mood music</td><td>sunrise riddim</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h yellow">interests</div>
+          <div class="panel-b" style="font-size:13px">
+            <b style="color:var(--red)">general:</b> sandwiches x beverages, coco bread, condensed milk everything.<br><br>
+            <b style="color:var(--red)">music:</b> reggae, soca, slow mornings.<br><br>
+            <b style="color:var(--red)">heroes:</b> every auntie who ever overfed you.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="netbar">
+          <span><b>sammy&bev</b> is in your extended network &#9786;</span>
+          <span class="counter">visitors:<span>04206</span></span>
+        </div>
+
+        <div class="panel" id="about">
+          <div class="panel-h">about sammy&bev</div>
+          <div class="panel-b blurb">
+            <p>we built sammy&bev on one stubborn idea: <b>the best breakfast combo already exists: sandwich x beverage.</b> it just needed a truck, a griddle, and somebody bold enough to remix well-loved classics with a caribbean twist.</p>
+            <p>now we roll out across orlando serving the flavors that grew up in caribbean kitchens, one sunrise at a time. come hungry. leave hyped. <span class="sparkle">&#10022;</span></p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h blue">who i'd like to meet</div>
+          <div class="panel-b">
+            <ul class="meet">
+              <li>hungry people who already know coco bread.</li>
+              <li>folks who get that milo hits different with condensed milk.</li>
+              <li>anybody ready to take a creative pause while their order cooks.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel" id="menu">
+          <div class="panel-h">the lineup &middot; spin the sun</div>
+          <div class="panel-b">
+            <div class="mc" style="top:24%;width:74px;opacity:.55;animation-duration:32s;animation-delay:-3s"><svg viewBox="0 0 220 110"><g><ellipse class="bod" cx="70" cy="74" rx="56" ry="30"/><circle class="bod" cx="78" cy="50" r="34"/><circle class="bod" cx="120" cy="42" r="40"/><circle class="bod" cx="160" cy="56" r="32"/><ellipse class="bod" cx="140" cy="78" rx="58" ry="28"/></g></svg></div>
+            <div class="mc" style="top:64%;width:56px;opacity:.42;animation-duration:26s;animation-delay:-15s"><svg viewBox="0 0 220 110"><g><ellipse class="bod" cx="70" cy="74" rx="56" ry="30"/><circle class="bod" cx="78" cy="50" r="34"/><circle class="bod" cx="120" cy="42" r="40"/><circle class="bod" cx="160" cy="56" r="32"/><ellipse class="bod" cx="140" cy="78" rx="58" ry="28"/></g></svg></div>
+            <div class="sun-eyebrow">tap an item or the arrows &middot; hover a coin for the price</div>
+            <div class="dial-wrap">
+              <div class="dial-ring" id="ring"></div>
+              <div class="dial-center" id="center"></div>
+            </div>
+            <div class="dial-nav">
+              <button class="arrow" id="prev" aria-label="previous">&#8249;</button>
+              <button class="arrow" id="next" aria-label="next">&#8250;</button>
+            </div>
+            <div class="hint">photos drop right into the coins &mdash; see the note in the code.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h yellow">sammy&bev's top 8</div>
+          <div class="panel-b">
+            <div class="crew">
+              <a href="#"><div class="av" style="background:#7a3b1a">CC</div><div class="nm">caribe co.<br>syrups</div></a>
+              <a href="#"><div class="av" style="background:var(--red)">TR</div><div class="nm">the tennis<br>roll plug</div></a>
+              <a href="#"><div class="av" style="background:var(--blue-deep)">A&S</div><div class="nm">art&soul<br>station</div></a>
+              <a href="#"><div class="av" style="background:#3ca86a">ORL</div><div class="nm">city of<br>orlando</div></a>
+              <a href="#"><div class="av" style="background:var(--yellow-deep)">REG</div><div class="nm">the 8am<br>regulars</div></a>
+              <a href="#"><div class="av" style="background:#9a4fb0">COC</div><div class="nm">coco bread<br>bakery</div></a>
+              <a href="#"><div class="av" style="background:#c0682a">SUN</div><div class="nm">the<br>sunrise</div></a>
+              <a href="#"><div class="av" style="background:var(--ink)">YOU</div><div class="nm">you,<br>obviously</div></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="wall">
+          <div class="panel-h blue">tag the wall</div>
+          <div class="panel-b">
+            <div class="wall-row">
+              <div class="wall-av" style="background:var(--red)">M</div>
+              <div class="wall-msg"><b>maxine</b> &middot; the doubles down changed my whole morning. tell the auntie i said thanks. &#10084;</div>
+            </div>
+            <div class="wall-row">
+              <div class="wall-av" style="background:var(--blue-deep)">D</div>
+              <div class="wall-msg"><b>dwayne</b> &middot; bangkok bussdown is dangerous. got two. no regrets.</div>
+            </div>
+            <div class="wall-row">
+              <div class="wall-av" style="background:#3ca86a">K</div>
+              <div class="wall-msg"><b>kemi</b> &middot; colored sammy at the art&soul table while i waited. framed it. &#10022;</div>
+            </div>
+            <div class="wall-input">
+              <input type="text" placeholder="leave a little love on the wall...">
+              <button class="bub red" style="width:auto;margin:0;white-space:nowrap" onclick="postWall()">post</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="foot">&copy; sammy&bev &middot; orlando, fl &middot; feed your body, free your mind &middot; <span class="sparkle">&#10022;</span> a little sunshine on wheels <span class="sparkle">&#10022;</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="player">
+    <button class="pp" id="pp">&#9658;</button>
+    <div class="bars" id="eq" style="visibility:hidden"><i></i><i></i><i></i><i></i></div>
+    <span>now playing &middot; <b>sunrise riddim</b> &middot; sammy&bev morning mix</span>
+    <span class="sp"></span>
+    <span style="opacity:.7">&#9835; turn it up</span>
+  </div>
+
+<script>
+  const items = [
+    {name:"the five & dime", kind:"sandwich", price:"$9",  desc:"five spice bacon, egg, american cheese, hot honey, brioche.", pic:""},
+    {name:"the doubles down", kind:"sandwich", price:"$10", desc:"double jerk sausage, egg, pepper jack, tennis roll.", pic:""},
+    {name:"the coco crusade", kind:"platter", price:"$14", desc:"stuffed coco bread, cheesy scramble, protein, two hash browns, double drizzle.", pic:""},
+    {name:"bangkok bussdown", kind:"iced bev", price:"$7",  desc:"thai tea, condensed milk + cream float, vanilla bean syrup.", pic:""},
+    {name:"the milo ting", kind:"iced bev", price:"$5",  desc:"iced chocolate malt, condensed milk + cream float, crème caramel.", pic:""},
+    {name:"the fizzy fakeout", kind:"mocktail", price:"$7",  desc:"sorrel ginger syrup, pineapple juice, ginger beer.", pic:""},
+  ];
+  // TO ADD PHOTOS: set each item's pic to your image path, e.g. pic:"five-and-dime.png"
+  const N=items.length, STEP=360/N, R=170;
+  const ring=document.getElementById('ring'), center=document.getElementById('center');
+  let active=0;
+  const coins=items.map((it,i)=>{
+    const ang=i*STEP;
+    const wrap=document.createElement('div'); wrap.className='coin';
+    wrap.style.transform=`rotate(${ang}deg) translateY(-${R}px)`;
+    const face=document.createElement('div'); face.className='face';
+    const picStyle = it.pic ? `background-image:url('${it.pic}')` : '';
+    face.innerHTML=`<div class="inner"><div class="pic" style="${picStyle}">${it.pic?'':'<span class="lbl">'+it.name.replace('the ','')+'</span>'}</div><div class="price">${it.price}</div></div>`;
+    face.style.transform=`rotate(${-ang}deg)`;
+    face.querySelector('.inner').addEventListener('click',()=>select(i));
+    wrap.appendChild(face); ring.appendChild(wrap);
+    return {wrap,face,ang};
+  });
+  function render(){
+    const rot=-active*STEP;
+    ring.style.transform=`rotate(${rot}deg)`;
+    coins.forEach((c,i)=>{c.face.style.transform=`rotate(${-(rot+c.ang)}deg)`;c.wrap.classList.toggle('active',i===active);});
+    const it=items[active];
+    center.innerHTML=`<div class="dc-kind">${it.kind}</div><div class="dc-name">${it.name}</div><div class="dc-desc">${it.desc}</div><div class="dc-price">${it.price}</div>`;
+  }
+  function select(i){active=(i%N+N)%N;render();}
+  document.getElementById('next').onclick=()=>select(active+1);
+  document.getElementById('prev').onclick=()=>select(active-1);
+  render();
+  let auto=setInterval(()=>select(active+1),4000);
+  document.getElementById('menu').addEventListener('click',()=>clearInterval(auto),{once:true});
+
+  function postWall(){
+    const inp=document.querySelector('.wall-input input'); if(!inp.value.trim())return;
+    const row=document.createElement('div'); row.className='wall-row';
+    row.innerHTML=`<div class="wall-av" style="background:#c0682a">&#9788;</div><div class="wall-msg"><b>you</b> &middot; ${inp.value.replace(/</g,'&lt;')}</div>`;
+    document.querySelector('#wall .wall-input').before(row); inp.value='';
+  }
+  const pp=document.getElementById('pp'), eq=document.getElementById('eq');
+  pp.onclick=()=>{const on=pp.textContent==='\u25A0'; pp.innerHTML=on?'&#9658;':'&#9632;'; eq.style.visibility=on?'hidden':'visible';};
+</script>
+</body>
+</html>
